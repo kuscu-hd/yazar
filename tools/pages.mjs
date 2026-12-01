@@ -43,6 +43,7 @@ export const PAGES = [
   // weil der Cookie-Banner auf jeder Seite auf sie verweist.
   { id: "kvkk", section: null, only: ["tr", "de"], tr: ["aydinlatma-metni.html", "/aydinlatma-metni"], de: ["de/datenschutzhinweise.html", "/de/datenschutzhinweise"] },
   { id: "privacy", section: null, tr: ["gizlilik-ve-guvenlik-politikasi.html", "/gizlilik-ve-guvenlik-politikasi"], de: ["de/datenschutz-und-sicherheit.html", "/de/datenschutz-und-sicherheit"], en: ["en/privacy-policy.html", "/en/privacy-policy"] },
+  { id: "imprint", section: null, tr: ["kunye.html", "/kunye"], de: ["de/impressum.html", "/de/impressum"], en: ["en/legal-notice.html", "/en/legal-notice"] },
 ];
 
 export const SERVICE_IDS = ["consult", "editing", "design", "translation", "print", "ebook"];

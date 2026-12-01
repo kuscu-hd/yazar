@@ -138,6 +138,14 @@ const META = {
     en: ["Privacy Policy | Yazardan Direkt",
       "The privacy and security policy of Yazardan Direkt: how personal data is used, shared and protected, cookies and Google Analytics."],
   },
+  imprint: {
+    tr: ["Künye | Yazardan Direkt",
+      "Yazardan Direkt künyesi: ticaret unvanı, merkez adresi, yetkili kişi, iletişim, sicil, MERSİS ve vergi bilgileri."],
+    de: ["Impressum | Yazardan Direkt",
+      "Impressum von Yazardan Direkt: Anbieter, Anschrift, Vertretung, Kontakt, Registereintrag, MERSİS-Nummer und Steuernummer."],
+    en: ["Legal Notice | Yazardan Direkt",
+      "Legal notice of Yazardan Direkt: company name, registered office, representative, contact, registration, MERSİS and tax number."],
+  },
   notfound: {
     tr: ["Sayfa bulunamadı | Yazardan Direkt",
       "Aradığınız sayfa bulunamadı. Anasayfaya ya da hizmetlerimize göz atabilirsiniz."],
@@ -259,6 +267,7 @@ const TEXT = {
       faq: "Sık sorulan sorular",
       whatsapp: "WhatsApp Desteği",
       // wie in der Fußzeile der alten Seite benannt
+      imprint: "Künye",
       privacy: "Gizlilik İlkesi",
       kvkk: "Aydınlatma Metni",
       cookies: "Çerez Ayarları",
@@ -323,6 +332,7 @@ const TEXT = {
       authors: "Unsere Autorinnen & Autoren",
       faq: "Häufige Fragen",
       whatsapp: "WhatsApp",
+      imprint: "Impressum",
       privacy: "Datenschutz und Sicherheit",
       kvkk: "Datenschutzhinweise",
       cookies: "Cookie-Einstellungen",
@@ -386,6 +396,7 @@ const TEXT = {
       authors: "Our authors",
       faq: "Frequently asked questions",
       whatsapp: "WhatsApp",
+      imprint: "Legal Notice",
       privacy: "Privacy Policy",
       kvkk: "Data Protection Notice",
       cookies: "Cookie Settings",
@@ -686,6 +697,8 @@ function footer(page, lang) {
     `    <div class="site-footer-base">`,
     `      <p>© <span class="site-footer-year">2026</span> Yazardan Direkt. <span>${esc(f.rights)}</span></p>`,
     `      <nav class="site-footer-legal" aria-label="${attr(f.legalLabel)}">`,
+    ...(lang === "tr" ? [] : [`        <!-- ${lang.toUpperCase()}: unreviewed -->`]),
+    `        ${legal("imprint", f.imprint)}`,
     // Das Aydınlatma Metni gibt es nur auf Türkisch und Deutsch. Von einer
     // englischen Seite führt der Weg deshalb auf die türkische Fassung --
     // mit hreflang, damit der Sprachwechsel angesagt ist.
